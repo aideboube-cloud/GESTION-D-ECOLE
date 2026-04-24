@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Amiri", serif;
+  
+  /* Extremely aggressive HEX forcing for standard colors to prevent oklch/oklab defaults */
+  --tw-text-opacity: 1 !important;
+  --tw-bg-opacity: 1 !important;
+  --tw-border-opacity: 1 !important;
+  --tw-ring-opacity: 1 !important;
+  --tw-shadow-opacity: 1 !important;
+
+  /* Standard HEX Palette to override oklch defaults */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #312e81;
+  
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-600: #ea580c;
+  --color-orange-500: #f97316;
+  
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  
+  --color-purple-50: #faf5ff;
+  --color-purple-600: #9333ea;
+}
+
+:root {
+  --bg: #FDFCFB;
+  --ink: #111827;
+  --line: #E5E7EB;
+  --brand: #059669; /* Emerald 600 */
+  --brand-dark: #064e3b; /* Emerald 900 */
+  --accent: #d97706; /* Amber 600 */
+  --sidebar: #0f172a; /* Slate 900 */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.data-row {
+  border-bottom: 1px solid var(--line);
+  transition: all 0.2s ease;
+}
+
+.data-row:hover {
+  background: white;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.col-header {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-value {
+  font-family: var(--font-mono);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background-color: white !important;
+  }
+
+  aside, 
+  header, 
+  .no-print,
+  button,
+  .sidebar-container {
+    display: none !important;
+  }
+  
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    width: 100% !important;
+  }
+
+  .print-container {
+    padding: 10mm !important;
+    margin: 0 auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    overflow: hidden !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: white !important;
+  }
+
+  .print-card {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    box-shadow: none !important;
+    border: 1px solid #eee !important;
+  }
+
+  /* Force display of data-values and specific elements */
+  .bg-[#C5CEE5] {
+    background-color: #C5CEE5 !important;
+  }
+  .bg-gray-100 {
+    background-color: #f3f4f6 !important;
+  }
+  .bg-blue-50\/50 {
+    background-color: rgba(239, 246, 255, 0.5) !important;
+  }
+}
+
+/* Fix for html2canvas oklch/oklab compatibility */
+[id="bulletin-content"], 
+[id="receipt-download-area"],
+[id="id-card-render"],
+.print-area {
+  --tw-text-opacity: 1 !important;
+  --tw-bg-opacity: 1 !important;
+  --tw-border-opacity: 1 !important;
+  /* Reset any potential oklch/oklab variables that might be injected */
+  --color-oklch: none !important;
+  --color-oklab: none !important;
+}
+
+/* Global catch-all for modern color functions in print-ready areas */
+[id="bulletin-content"] *, 
+[id="receipt-download-area"] *,
+[id="id-card-render"] * {
+  color: inherit;
+  background-color: inherit;
+  border-color: inherit;
+}
+

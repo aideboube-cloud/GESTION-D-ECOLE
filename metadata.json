@@ -1,0 +1,6 @@
+{
+  "name": "GESTION DE SCOLARITE",
+  "description": "Système complet de gestion d\u0027école incluant la gestion des étudiants, professeurs, cours, bulletins et cartes d\u0027identité.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
